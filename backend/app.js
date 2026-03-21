@@ -15,7 +15,9 @@ app.get("/", (req, res) => {
 app.use("/api/contacts", contactRouter);
 
 app.use((req, res, next) => {
-    return next(new ApiError(404, "Resource not found"));
+    return next(
+        new ApiError(404, `Cannot ${req.method} ${req.originalUrl}`)
+    );
 });
 
 app.use((err, req, res, next) => {
